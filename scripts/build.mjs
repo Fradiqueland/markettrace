@@ -7,7 +7,7 @@ const entry=await readFile(join(root,'index.html'),'utf8');
 if(!entry.includes(`./src/app.js?v=${version}`)||!entry.includes(`./src/style.css?v=${version}`))throw Error('ENTRY_VERSION_MISMATCH');
 for(const file of ['app.js','studio.js','signals.js','studio-i18n.js','creator.js','domain.js','fixtures.js','i18n.js','localization.js','locale-catalog.js','reports.js','market.js','watchlist.js','research-data.js','research-text.js','research-pages.js','live-client.js','live-pages.js','integrated-pages.js','workspace-tools.js','local-backup.js','price-alerts.js','whale-watchlist.js','watch-flows.js','watch-quality.js','meme-research.js','overview-research.js','breadth-comparison.js','report-selection.js','asset-history-analysis.js','history-comparison.js','research-exports.js','watch-investigation.js','news-research.js','research-desk.js','browser-ai.js','browser-ai-worker.js']){
  const code=await readFile(join(root,'src',file),'utf8');
- for(const [,specifier] of code.matchAll(/(?:from\s*|import\s*)['"](\.\/[\w-]+\.js[^'"]*)['"]/g))if(!specifier.endsWith(`?v=${version}`))throw Error(`MODULE_VERSION_MISMATCH: ${file} -> ${specifier}`);
+ for(const [,specifier] of code.matchAll(/(?:from\s*|import\s*)['"](\.\/[\w-]+\.js[^'"]*)['"]/g))if(new URL(specifier,'https://build.invalid').searchParams.get('v')!==version)throw Error(`MODULE_VERSION_MISMATCH: ${file} -> ${specifier}`);
  const result=spawnSync(process.execPath,['--check',join(root,'src',file)],{encoding:'utf8'});
  if(result.status!==0)throw Error(result.stderr);
 }

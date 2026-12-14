@@ -12,4 +12,6 @@ foreach([['kind'=>'bad'],['kind'=>'security','contract'=>'hello'],['kind'=>'bina
 }
 expect_lab(!mt_entity_exchange(['name'=>'exchange']));
 expect_lab(mt_entity_exchange(['public_tags'=>[['label'=>'Exchange','display_name'=>'Example']]]));
+try {lab_transfers('bad','');throw new RuntimeException('Unexpected chain');}catch(MTError $e){expect_lab($e->http===400);}
+expect_lab(mt_api_error_status('lab',502)===200);
 echo "Lab checks passed\n";

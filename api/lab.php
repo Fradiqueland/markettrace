@@ -97,3 +97,23 @@ function lab_observe(array $params): array {
         return ['provider'=>$provider,'sourceUrl'=>$url,'collectedAt'=>mt_now(),'rows'=>$rows]+$extra;
     });
 }
+
+// Narrow fallback only for the unfiltered first page; never alter a wallet query.
+function lab_transfers(string $chain,string $address):array {
+    if($address!=='')return mt_token_transfers($chain,$address);
+    $usdc=['ethereum'=>'0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48','arbitrum'=>'0xaf88d065e77c8cc2239327c5edb3a432268e5831','base'=>'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913','polygon'=>'0x3c499c542cef5e3811e1192ce70d8cc03d5c3359'];
+    if(!isset($usdc[$chain]))throw new MTError('INVALID_CHAIN',400);
+    try{return mt_token_transfers($chain,'');}
+    catch(MTError $err){
+        if(!in_array($err->getMessage(),['SOURCE_HTTP_500','SOURCE_HTTP_502','SOURCE_HTTP_503','SOURCE_HTTP_504','SOURCE_INVALID_RESPONSE'],true))throw $err;
+        $failure=$err->getMessage();
+    }
+    return lab_usdc($chain,$usdc[$chain],$failure);
+}
+function lab_usdc(string $chain,string $contract,string $failure):array {
+    return mt_cached('monitor-usdc-'.$chain,120,static function()use($chain,$contract,$failure){
+        $raw=mt_blockscout($chain,'/tokens/'.$contract.'/transfers');
+        $rows=array_values(array_filter(mt_parse_token_transfers($raw,$chain),fn($r)=>$r['contract']===$contract));
+        return ['provider'=>'Blockscout · USDC','sourceUrl'=>mt_chains()[$chain]['explorer'].'/token/'.$contract,'collectedAt'=>mt_now(),'fallback'=>$failure,'rows'=>$rows,'scope'=>'USDC only · first page','chain'=>$chain];
+    });
+}

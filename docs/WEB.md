@@ -9,7 +9,7 @@
 | Perpetuals | [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals) | Public market context, funding, open interest in base units and daily volume. No orders. |
 | Alternative quotes | [CoinPaprika](https://docs.coinpaprika.com/api-reference/tickers/get-ticker-for-a-specific-coin) | One ticker per request. |
 | Macro | [FRED](https://fred.stlouisfed.org/series/FEDFUNDS) | Monthly effective federal funds rate, percent. Requires FRED_API_KEY. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. |
-| Whale alerts | Blockscout / DEX Screener | Only indexed ERC-20 events with a log index and matching current quote. User labels and explicit exchange tags are indicative. No inference from amounts or wallet names. |
+| Whale alerts | Blockscout / DEX Screener | Only indexed ERC-20 events with a log index and matching current quote. User labels and explicit exchange tags are indicative. No inference from amounts or wallet names. On selected upstream failures of the network page only, a separate USDC-only sample is explicitly identified. No substitution for address queries. |
 
 **Calculations.** EMA is seeded with the arithmetic mean. RSI uses Wilder smoothing over 14 changes. MACD subtracts EMA 26 from EMA 12, with a 9-period signal. Bollinger uses 20 closes ± two population standard deviations. The prior 20 candles determine the high and low references. Dashboard outliers require at least five changes and a median deviation of at least max(5 percentage points, 4.4478 × median absolute deviation).
 

@@ -49,6 +49,10 @@ label|Local label|Etiqueta local|Etiqueta local|Étiquette locale|स्था�
 exchange|Exchange|Corretora|Exchange|Plateforme|एक्सचेंज|منصة تداول|交易所|এক্সচেঞ্জ|Биржа|Bursa
 save|Save|Guardar|Guardar|Enregistrer|सहेजें|حفظ|保存|সংরক্ষণ|Сохранить|Simpan
 none|No observations|Sem observações|Sin observaciones|Aucune observation|कोई डेटा नहीं|لا توجد بيانات|暂无数据|তথ্য নেই|Нет данных|Belum ada data
+usdc|USDC only · network feed unavailable|Apenas USDC · consulta global indisponível|Solo USDC · red no disponible|USDC uniquement · flux global indisponible|केवल USDC · नेटवर्क फ़ीड अनुपलब्ध|USDC فقط · بيانات الشبكة غير متاحة|仅 USDC · 全网数据不可用|শুধু USDC · নেটওয়ার্ক তথ্য নেই|Только USDC · общая лента недоступна|Hanya USDC · data jaringan tidak tersedia
+venue|Venue|Mercado|Mercado|Marché|बाज़ार|السوق|市场|বাজার|Площадка|Bursa
+minutes|Interval|Intervalo|Intervalo|Intervalle|अंतराल|الفاصل الزمني|周期|সময়কাল|Интервал|Interval
+notice|Only indexed transfers with quotes. Current estimates are not historical prices or proof of trading.|Só transferências indexadas com cotação. As estimativas atuais não são preços históricos nem provam negociações.|Solo transferencias indexadas con precio. La estimación actual no es histórica ni demuestra una compraventa.|Transferts indexés avec cours uniquement. Les estimations actuelles ne sont pas des cours historiques et ne prouvent pas une vente.|केवल भाव सहित अनुक्रमित ट्रांसफ़र। मौजूदा अनुमान पुराने मूल्य या व्यापार का प्रमाण नहीं है।|تحويلات مفهرسة بأسعار فقط. التقدير الحالي ليس سعرًا تاريخيًا أو دليل تداول.|仅显示有报价的已索引转账。当前估值不是历史价格，也不证明交易。|শুধু দরের তথ্যসহ সূচিভুক্ত স্থানান্তর। বর্তমান হিসাব ঐতিহাসিক দাম বা কেনাবেচার প্রমাণ নয়।|Только индексированные переводы с котировками. Текущая оценка не является исторической ценой или доказательством сделки.|Hanya transfer terindeks dengan harga. Estimasi terbaru bukan harga historis atau bukti transaksi jual beli.
 origin|Source|Fonte|Fuente|Source|स्रोत|المصدر|来源|উৎস|Источник|Sumber
 `.trim().split('\n');
 const map=new Map(rows.map(line=>{const [key,...v]=line.split('|');if(v.length!==10)throw Error(key);return [key,v];}));

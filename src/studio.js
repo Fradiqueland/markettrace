@@ -1,4 +1,4 @@
-import {word} from './studio-i18n.js?v=3.0.0';
+import {word} from './studio-i18n.js?v=3.0.0&build=2';
 import {escapeHtml as e} from './domain.js?v=3.0.0';
 import {createLiveClient} from './live-client.js?v=3.0.0';
 import {indicators,portfolio,movements,breadth,poolRisk,num} from './signals.js?v=3.0.0';
@@ -26,7 +26,7 @@ export function createStudio({state,storage,refresh,href,toast,api=createLiveCli
  }catch{}
  const save=()=>{try{storage.setItem(key,JSON.stringify(pref));}catch{toast('LOCAL_STORAGE_UNAVAILABLE');}};
  const t=k=>word(state.lang,k);
- const select=(k,xs,v)=>`<select data-st-select="${k}" aria-label="${e(t(k))}">${options(xs,v)}</select>`;
+ const select=(k,xs,v)=>`<select data-st-select="${k}" aria-label="${e(t(k==='asset'?'Asset':k==='kind'?'origin':k))}">${options(xs,v)}</select>`;
  const btn=(k,label=t(k),x='')=>`<button type="button" class="button secondary" data-st="${k}" ${x}>${e(label)}</button>`;
  const box=(title,body)=>`<section class="panel"><h2>${e(title)}</h2>${body}</section>`;
  const source=d=>d?`<p class="micro">${link(d.sourceUrl,d.provider)} · <bdi>${e(d.collectedAt)}</bdi></p>`:'';
@@ -85,7 +85,7 @@ export function createStudio({state,storage,refresh,href,toast,api=createLiveCli
      try{const b=await api.get('wallet',{chain:lot.chain,address:lot.address});info.balances.push(b);}catch(err){info.balances.push({address:lot.address,chain:lot.chain,error:err.code});}
     }
    }else if(here==='monitor'){
-    info.events=await api.get('token_transfers',{chain,address});if(!active())return;
+    info.events=await api.get('monitor_transfers',{chain,address});if(!active())return;
     const ids=[...new Set(info.events.rows.map(x=>x.contract))].slice(0,30);
     info.quotes=ids.length?await api.get('token_quotes',{chain,contracts:ids.join(',')}):null;
     if(!active())return;
@@ -96,6 +96,7 @@ export function createStudio({state,storage,refresh,href,toast,api=createLiveCli
      if(name&&addr&&!names.has(addr))names.set(addr,{name:name+' · Blockscout',exchange:r[side+'Exchange']===true});
     }
     info.rows=movements(info.events.rows,quotes,names,threshold);
+    if(last.monitor?.events?.provider!==info.events.provider)lastSeen=null;
     const fresh=info.rows.filter(x=>lastSeen&&!lastSeen.has(x.key));
     if(scheduled)alerts(fresh.map(x=>x.symbol+' '+money(x.usd)));
     lastSeen=new Set([...(lastSeen||[]),...info.events.rows.map(x=>x.id+':'+x.eventIndex)].slice(-1000));
@@ -175,7 +176,7 @@ export function createStudio({state,storage,refresh,href,toast,api=createLiveCli
   const display=rows=>table(['UTC',t('Asset'),t('units'),'≈ USD',t('origin'),'→',t('exchange')],rows.map(r=>[link(r.url,r.at||r.id.slice(0,12)),e(r.symbol),amount(r.quantity),money(r.usd),e(r.fromName||r.from||'—'),e(r.toName||r.to||'—'),e(t(r.flow))]));
   const counts=d.rows?metrics([[t('monitor'),d.rows.length+' / '+d.events.rows.length],['DEX · USD',d.quotes?.quotes.filter(x=>x.quote).length??0],...[ 'inflow','outflow'].map(k=>[t(k),money(d.rows.filter(x=>x.flow===k).reduce((s,x)=>s+x.usd,0))])]):'';
   const history=pref.history.filter(r=>r.chain===pref.chain&&(!pref.address||[r.from?.toLowerCase(),r.to?.toLowerCase()].includes(pref.address))&&r.usd>=pref.threshold).slice().reverse();
-  return opts+'<p class="micro">'+t('partial')+' · 50 ERC-20 / 30 '+t('Asset')+' · USD ≈ DEX · '+t('risk')+'</p>'+counts+(d.rows?display(d.rows)+source(d.events)+source(d.quotes):'')+box(t('label')+' · '+e(pref.chain),tags)+box('UTC · '+e(pref.chain)+' · '+history.length+' / 200',display(history)+btn('clear',t('Remove')));
+  return opts+(d.events?.fallback?'<p role="alert">'+t('usdc')+' · '+e(d.events.fallback)+'</p>':'')+'<p class="micro">'+t('partial')+' · 50 ERC-20 / 30 '+t('Asset')+' · USD ≈ DEX · '+t('notice')+'</p>'+counts+(d.rows?display(d.rows)+source(d.events)+source(d.quotes):'')+box(t('label')+' · '+e(pref.chain),tags)+box('UTC · '+e(pref.chain)+' · '+history.length+' / 200',display(history)+btn('clear',t('Remove')));
  }
  function economy(d){
   let html='<div class="st-tools">'+select('kind',[['chains','DefiLlama · TVL'],['stable','DefiLlama · Stablecoins'],['perps','Hyperliquid · Perpetuals'],['ticker','CoinPaprika · USD'],['macro','FRED · FEDFUNDS']],pref.kind)+(pref.kind==='ticker'?select('asset',list,pref.asset):'')+'</div>';
@@ -249,5 +250,5 @@ export function createStudio({state,storage,refresh,href,toast,api=createLiveCli
   document.querySelector('#st-readout').textContent=readout(last.charts,Number(i));
   document.querySelector('[data-cursor]').value=i;
  }
- return {setPage,render,click,change,submit,cursor,collect,schedule};
+ return {setPage,render,click,change,submit,cursor,collect,schedule,time:()=>Object.values(last[page]||{}).map(v=>v?.collectedAt).filter(Boolean).sort().at(-1)};
 }

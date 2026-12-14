@@ -1,4 +1,4 @@
-import {word} from './studio-i18n.js?v=3.0.0';
+import {word} from './studio-i18n.js?v=3.0.0&build=2';
 const profiles=[
  ['Instagram','instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.6" r=".7"/>'],
  ['Facebook','facebook','<path fill="currentColor" stroke="none" d="M14 23V13h3.5l.6-4H14V7c0-1.6.4-2.4 2.4-2.4H18V1.2C17 .9 15.9.9 15 .9 11.6.9 9.5 3 9.5 6.4V9H6v4h3.5v10z"/>'],

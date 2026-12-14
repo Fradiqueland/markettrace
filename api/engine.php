@@ -29,7 +29,7 @@ function mt_api_cross_site_allowed(array $server,string $action): bool {
 function mt_api_error_status(string $action,int $status): int {
     // Keep handled news errors as an explicit ok:false JSON envelope. A CDN
     // can substitute a gateway page for a 5xx response. This is not news success.
-    return in_array($action,['news','community_news','company_financials','meme_markets','token_quotes','token_transfers','wallet_collections','chain_status'],true)&&$status>=500?200:$status;
+    return in_array($action,['lab','monitor_transfers','news','community_news','company_financials','meme_markets','token_quotes','token_transfers','wallet_collections','chain_status'],true)&&$status>=500?200:$status;
 }
 function mt_curl_failure_code(int $error): string {
     // Stable libcurl error identifiers: DNS=6, timeout=28, TLS=35/60.
@@ -420,6 +420,7 @@ function mt_dispatch(string $action,array $params): array {
     switch($action) {
         case 'status':return mt_status();
         case 'lab':return lab_observe($params);
+        case 'monitor_transfers':return lab_transfers($params['chain']??'', $params['address']??'');
         case 'markets':return mt_markets();
         case 'asset_markets':return mt_asset_markets();
         case 'overview':return mt_overview();
