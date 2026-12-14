@@ -1,0 +1,47 @@
+// Browser-free rendering integration; deliberately not called visual/browser QA.
+import test from 'node:test';import assert from 'node:assert/strict';
+const listeners=new Map();let html='';
+const root={set innerHTML(value){html=value;},get innerHTML(){return html;},addEventListener(type,handler){listeners.set(type,handler);}};
+let hash='#/overview';
+const preferenceData=new Map();globalThis.localStorage={getItem:k=>preferenceData.get(k)??null,setItem:(k,v)=>preferenceData.set(k,v)};
+globalThis.location={get hash(){return hash;},set hash(value){hash=value;}};
+globalThis.history={replaceState(_a,_b,value){hash=value;}};
+globalThis.document={documentElement:{lang:'',dataset:{}},title:'',querySelector(selector){if(selector==='#app')return root;if(selector==='#main')return {focus(){}};if(selector==='#toast')return {textContent:'',classList:{add(){},remove(){}}};return {focus(){},type:'search'};}};
+globalThis.window={addEventListener(type,handler){listeners.set('window:'+type,handler);},scrollTo(){}};
+await import('../src/app.js?v=3.0.0');
+const wait=()=>new Promise(r=>setTimeout(r,30));
+async function navigate(path){hash='#/'+path;listeners.get('window:hashchange')();await wait();}
+async function click(dataset){await listeners.get('click')({target:{closest:()=>({dataset})}});await wait();}
+async function select(dataset,value){listeners.get('change')({target:{dataset,value}});await wait();}
+test('overview renders complete synthetic scope and chart without runtime errors',()=>{assert.equal(document.documentElement.lang,'en');assert.match(html,/The market, with more context/);assert.match(html,/Demo · synthetic data/);assert.match(html,/10<span class="muted"> \/ 11/);assert.match(html,/class="price-chart"/);});
+test('search to same-ticker results, source-error asset and unknown asset',async()=>{await click({lang:'pt'});await navigate('discover');listeners.get('input')({target:{id:'asset-search',value:'DUNE',selectionStart:4}});assert.equal((html.match(/<tr><td>/g)||[]).length,2);assert.match(html,/Dune Lab/);assert.match(html,/Dune Network/);await navigate('asset/dune-pol');assert.match(html,/Erro da fonte/);assert.match(html,/Sem observações de preço/);await navigate('asset/missing');assert.match(html,/Ativo desconhecido/);});
+test('selection and language context survive period/currency changes',async()=>{await navigate('compare');await select({select:'solana'});await select({select:'usdc'});assert.equal((html.match(/type="checkbox"[^>]+checked/g)||[]).length,4);await select({select:'polygon'});assert.equal((html.match(/type="checkbox"[^>]+checked/g)||[]).length,4);await click({period:'7d'});assert.match(html,/Volume de 7 dias não fornecido/);await select({filter:'currency'},'EUR');assert.match(html,/Não existem observações em EUR/);await click({lang:'en'});assert.equal(document.documentElement.lang,'en');assert.ok(hash.startsWith('#/compare'));assert.match(html,/No EUR observations/);assert.equal((html.match(/type="checkbox"[^>]+checked/g)||[]).length,4);});
+test('real mode gives explicit unavailability and no chart/table fixture fallback',async()=>{await select({filter:'mode'},'real');assert.match(html,/No real data was loaded/);assert.doesNotMatch(html,/comparison-table|price-chart/);await click({action:'demo'});assert.match(html,/comparison-table/);});
+test('report render includes traceable evidence, localized interpretation and integrity',async()=>{await navigate('report/market-brief');assert.match(html,/Integrity verified/);assert.match(html,/Evidence supporting this claim/);assert.match(html,/mt-synthetic-1.1.0:bitcoin:change24h/);assert.match(html,/Untested hypothesis/);assert.match(html,/Download JSON/);assert.doesNotMatch(html,/Could not prepare/);});
+test('zero, gaps, missing timestamp and source documentation render distinct states',async()=>{await navigate('asset/usdc');assert.match(html,/Zero observed in the fixture/);await navigate('asset/polygon');assert.equal((html.match(/<svg class="price-chart"[\s\S]*?<\/svg>/)[0].match(/<path d=/g)||[]).length,2);assert.match(html,/contains gaps/);await navigate('asset/dune-eth');assert.match(html,/Source timestamp missing/);await navigate('sources');assert.match(html,/coingecko.com\/en\/api_terms/);assert.match(html,/adapter prepared/);});
+test('new routes expose ranked evidence, meme filters and favorite empty states',async()=>{
+ await navigate('movers');assert.match(html,/Ranking coverage/);assert.match(html,/data-mover-filter/);assert.match(html,/moon-eth:change7d/);assert.match(html,/dune-eth/);await click({period:'24h'});await select({moverFilter:'direction'},'unchanged');assert.equal((html.match(/<tr><td>/g)||[]).length,2);assert.match(html,/Pogo Pup/);
+ await navigate('memes');assert.equal((html.match(/<tr><td>/g)||[]).length,3);await select({catalogFilter:'chain'},'Solana');assert.equal((html.match(/<tr><td>/g)||[]).length,2);await navigate('favorites');assert.match(html,/No favorites yet/);assert.doesNotMatch(html,/Pogo Pup/);
+});
+test('favorite actions persist identities across language, routes and storage events',async()=>{
+ await navigate('asset/dune-eth');await click({favorite:'dune-eth'});await navigate('asset/dune-pol');await click({favorite:'dune-pol'});await navigate('favorites');assert.equal((html.match(/<tr><td>/g)||[]).length,2);assert.match(html,/Dune Lab/);assert.match(html,/Dune Network/);assert.match(html,/aria-pressed="true" aria-label="Remove from favorites/);await click({lang:'pt'});assert.match(html,/Favoritos/);assert.ok(hash.startsWith('#/favorites'));await click({favorite:'dune-eth'});assert.doesNotMatch(html,/Dune Lab/);assert.match(html,/Dune Network/);
+ preferenceData.set('markettrace:favorites:v1','["moon-eth"]');listeners.get('window:storage')({key:'markettrace:favorites:v1'});assert.match(html,/Moon Parade/);assert.doesNotMatch(html,/Dune Network/);await select({filter:'mode'},'real');assert.doesNotMatch(html,/favorite-button|<table/);await click({action:'demo'});assert.match(html,/Moon Parade/);
+});
+
+test('all nine research routes render dedicated pages and refuse real data fallback',async()=>{
+ await click({lang:'en'});for(const path of ['robinhood','whales','wallet-research','wallet-transactions','feed','assistant','mcp','stocks','settings']){await navigate(path);assert.doesNotMatch(html,/Unknown asset/);assert.match(html,/<h1>/);assert.equal((html.match(/class="nav-group-label"/g)||[]).length,5);}await navigate('wallet-research/demo%3Awallet-eth-01');assert.match(html,/Atlas/);assert.match(html,/Demo balances/);await navigate('robinhood');assert.match(html,/docs.robinhood.com/);assert.match(html,/coverage for this network: unavailable/);await navigate('mcp');assert.match(html,/remote tools: 0/);await select({filter:'mode'},'real');assert.doesNotMatch(html,/id="research-brief"/);await click({action:'demo'});
+});
+test('research search and assistant actions expose absent, ambiguous and traceable states',async()=>{
+ await navigate('assistant');await click({assistantExample:'DUNE'});assert.match(html,/multiple identities/);assert.match(html,/demo:dune-ethereum-001/);assert.match(html,/demo:dune-polygon-002/);await click({assistantExample:'BTC'});assert.match(html,/mt-synthetic-1.1.0:bitcoin:price/);await click({assistantExample:'unsupported query'});assert.match(html,/Unsupported query/);await navigate('stocks');listeners.get('input')({target:{dataset:{researchQuery:'stocks'},value:'ORB-D'}});assert.match(html,/Orbit Models/);assert.doesNotMatch(html,/Lumen Compute/);assert.match(html,/Unavailable/);await navigate('wallet-research');listeners.get('input')({target:{dataset:{researchQuery:'wallets'},value:'0xreal'}});assert.match(html,/not queried on a real network/);
+});
+test('settings save local preferences, escape profile input and preserve favorites',async()=>{
+ const favoritesBefore=preferenceData.get('markettrace:favorites:v1');await navigate('settings');listeners.get('input')({target:{dataset:{preferenceName:''},value:'<img onerror=bad>'}});await select({researchFilter:'settings.lang'},'pt');await select({researchFilter:'settings.density'},'compact');await click({savePreferences:''});assert.equal(document.documentElement.lang,'pt-PT');assert.match(html,/&lt;img onerror=bad&gt;/);assert.doesNotMatch(html,/<img onerror/);assert.match(preferenceData.get('markettrace:preferences:v1'),/compact/);await click({resetPreferences:''});assert.equal(preferenceData.get('markettrace:favorites:v1'),favoritesBefore);await click({lang:'en'});
+});
+
+test('appearance switches persist and settings reflect them without losing profile edits',async()=>{
+ await navigate('settings');listeners.get('input')({target:{dataset:{preferenceName:''},value:'Draft name'}});
+ await click({themeToggle:''});assert.equal(document.documentElement.dataset.theme,'dark');assert.match(html,/aria-checked="true" aria-label="Dark theme"/);assert.match(html,/value="dark" selected/);assert.match(html,/value="Draft name"/);
+ await click({lang:'pt'});assert.equal(document.documentElement.dataset.theme,'dark');assert.match(html,/aria-label="Tema escuro"/);assert.equal(JSON.parse(preferenceData.get('markettrace:preferences:v1')).lang,'pt');
+ await select({researchFilter:'settings.theme'},'light');await click({savePreferences:''});assert.equal(document.documentElement.dataset.theme,'light');
+ await click({resetPreferences:''});assert.equal(document.documentElement.lang,'en');assert.equal(document.documentElement.dataset.theme,'light');
+});

@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config.*|engine|lab|integrations)\.php$">
+  Require all denied
+</FilesMatch>

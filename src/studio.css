@@ -1,0 +1,26 @@
+.sidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sidebar>*{flex-shrink:0}.sidebar nav{overflow:visible;flex:0 0 auto}
+.creator{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;text-align:center;color:var(--muted);font-size:14px}
+.creator .manual-link{border:1px solid #23abc878;border-radius:12px;background:var(--soft);font-weight:650;display:flex;align-items:center;text-align:start;padding:13px 10px;gap:10px;line-height:1.4}
+.creator svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.author{display:grid;justify-items:center;gap:5px;margin:21px 0 15px}
+.author strong{color:var(--ink);font-size:18px}.author a{font-size:14px;overflow-wrap:anywhere;letter-spacing:-.3px}.author img{border-radius:50%;object-fit:cover;margin:9px auto 11px;border:3px solid var(--glass);box-shadow:0 0 0 2px #47badf,0 6px 25px #177a9940}
+.socials{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.socials a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);background:var(--soft);border-radius:12px;color:var(--ink)}
+.socials a:hover,.socials a:focus-visible{color:var(--green);border-color:currentColor;transform:translateY(-2px)}
+.studio{max-width:1550px;margin:auto;min-width:0;overflow-wrap:anywhere}.studio .panel{margin:18px 0;min-width:0;padding:clamp(14px,2vw,26px)}.studio h2{margin-bottom:18px}
+.st-tools,.st-legend{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:15px 0}
+.st-tools label{display:flex;gap:6px;flex-direction:column;font-size:14px;font-weight:600;max-width:100%;color:var(--muted)}.st-tools label:has(input[type=checkbox]){flex-direction:row;align-items:center;padding:11px 5px}
+.st-tools input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--green)}
+.st-tools :is(input:not([type=checkbox]),select){padding:10px;border:1px solid var(--line);min-height:44px;background:var(--glass);color:var(--ink);max-width:100%;border-radius:10px}
+.st-tools input[type=number]{width:150px}.st-tools a{align-self:center}.st-bar{background:linear-gradient(110deg,#26bad911,#8970e817);border:1px solid var(--line);border-radius:16px;padding:16px}
+.st-bar button:first-child{color:#fff;background:linear-gradient(115deg,#036f83,#5142a6);border:0}.st-metrics,.st-map{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin:15px 0}
+.st-metrics article{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--soft)}
+.st-metrics strong,.st-metrics small{display:block}.st-metrics strong{font:650 20px/1.35 system-ui;margin-top:8px;font-variant-numeric:tabular-nums;text-align:start}
+.st-map{grid-template-columns:repeat(auto-fill,minmax(min(105px,100%),1fr));gap:5px}
+.st-map a{display:grid;gap:4px;padding:12px 8px;border-radius:10px;text-align:center;color:var(--ink);border:1px solid transparent}
+.st-map a:hover{border-color:var(--green)}.st-map .gain{background:#10b98126}.st-map .loss{background:#fb506530}
+.st-scroll{overflow:auto;max-height:590px;margin:14px 0}.st-scroll table{min-width:100%;width:max-content}.st-scroll :is(td,th){max-width:260px;white-space:normal;overflow-wrap:anywhere;padding:11px;text-align:start}
+.st-chart{display:block;cursor:crosshair;width:100%;background:repeating-linear-gradient(0deg,#8593c120 0 1px,transparent 1px 20%);border-radius:12px}
+.studio input[type=range]{width:100%;accent-color:var(--green)}.studio output{display:block;font:600 14px/1.8 monospace;padding:12px;background:var(--soft);border-radius:12px}.st-legend b{font-size:14px}.st-legend b:first-child{color:var(--green)}.st-legend b:nth-child(2){color:#b9760e}.st-legend b:nth-child(3){color:#8970df}.studio [role=alert]{padding:14px;border:1px solid #df795d;border-radius:12px}
+@media(max-width:600px){.studio .button{white-space:normal;max-width:100%}.st-tools>*{flex:1 1 124px}.st-tools label{min-width:0}.st-tools input[type=number]{width:100%}.st-scroll table{font-size:14px}.st-scroll :is(td,th){max-width:175px}.st-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body:has(.studio) :is(.sidebar,.topbar,.demo-banner,.st-tools,button,footer,input){display:none!important}body:has(.studio) .workspace{margin:0!important}.st-scroll{overflow:visible;max-height:none}.st-scroll table{width:100%;font-size:9pt}.studio .panel{break-inside:auto}.studio tr,.st-metrics article{break-inside:avoid}}

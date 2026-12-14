@@ -1,0 +1,378 @@
+[
+  {
+    "code": "en",
+    "label": "English",
+    "locale": "en-GB",
+    "dir": "ltr",
+    "title": "User guide",
+    "subtitle": "Markets, public wallets and research in one workspace.",
+    "partA": "Start and explore",
+    "partB": "Investigate and keep your work",
+    "intro": "Open MarketTrace in your browser. English is the default. Button names in this guide refer to the English interface.",
+    "a": [
+      [
+        "01 · Open the application",
+        "Visit markettrace.antoniofradique.net. Choose Real data for external sources, or Demo for synthetic examples. An internet connection is required. The menu includes a link to this tutorial."
+      ],
+      [
+        "02 · Language and appearance",
+        "Use the language selector at the top to choose one of ten languages. Use the sun/moon control for the light or dark theme. In Settings, choose density and home page, then select Save preferences. Some technical explanations and original source content remain in English or their original language."
+      ],
+      [
+        "03 · Explore markets",
+        "Overview presents the loaded market sample. Explore assets opens the catalog; Market Movers shows eligible changes. Search and filter, open an asset, and use its star to save a favorite. CoinGecko and Kraken have different coverage: Kraken values describe one exchange. In Meme Coins, verify the chain and contract; a familiar name does not verify authenticity."
+      ],
+      [
+        "04 · Compare historical data",
+        "In Compare, select two to four assets. For daily comparison with Bitcoin, choose 30 or 90 days and collect the requested histories; collection is manual and bounded. Read the common window, coverage and missing dates. The difference versus BTC is in percentage points. Daily snapshots are not OHLC candles, and gaps are not filled."
+      ],
+      [
+        "05 · Build an asset dossier",
+        "Open Research Desk and select an asset. Use Collect market, Collect histories: asset + BTC, and Collect headlines as needed. Loaded observations are reused. A 4/4 indicator means all four sections contain evidence, not that all data is complete or independently verified. Saved-wallet context is independent of the selected asset. Opening this page itself makes no provider request."
+      ],
+      [
+        "06 · Other tools",
+        "Favorites keeps your saved assets. Robinhood Chain offers available network observations and bounded PONS event feeds. AI Stocks depends on configured sources; SEC filings are not live prices. Assistant can explain supplied facts and calculations; optional browser AI requires explicit activation and model download. MCP Guide displays integration information; opening it does not create a connection."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Research a public wallet",
+        "In Wallet Research, choose the chain, enter a public address and select Query wallet. Review native balance, available tokens, source and collection time. Use token pagination when offered. Coverage differs between chains and sources. Never enter a recovery phrase or private key. A displayed token list is not a complete portfolio, DeFi position or total wealth assessment."
+      ],
+      [
+        "08 · Investigate movements",
+        "In Whale Tracker, choose Chain and Movements. To use saved wallets, choose All saved wallets on this chain under Page source. In ERC-20 mode, query the next wallet batch; up to three wallets are queried per click. Query USD quotes: up to 30 contracts is an optional manual action. Use Filter movements beside a counterparty or Filter contract beside a token. Next pages are partial observations; transfers do not identify owners or prove buys and sells."
+      ],
+      [
+        "09 · Transactions and news",
+        "Wallet Transactions shows the returned transaction page; use pagination for additional records. In News Feed, Automatic uses GDELT with a fallback after failure. Search topics, assets or publishers and follow original links. Source timestamps can mean indexing or community submission, not verified publication. No matching headline does not establish an absence of news."
+      ],
+      [
+        "10 · Export research",
+        "Use the export controls available in Reports, Research Desk and Whale Tracker. JSON retains structured evidence; CSV is convenient for tables. Open HTML / PDF and use the browser or embedded viewer's print command to save a PDF where supported. A report or selection export is not a full backup. A SHA-256 hash checks content identity, not source truth."
+      ],
+      [
+        "11 · Keep a complete backup",
+        "In Settings, find Complete browser backup and select Export complete browser backup. Keep the JSON in a safe place before clearing local data or reinstalling. To restore it, use Import complete backup, inspect the preview and choose Merge validated complete backup. Restore preferences only if you want that option. A backup containing a new 2.1 language requires 2.1 or later. Local data is not automatically synchronized between devices."
+      ],
+      [
+        "12 · Refresh and source errors",
+        "Check source and collection dates before reading a result as current; times are UTC. Refresh clears session evidence while retaining saved local data. In Research Desk, collect the desired sections again. If a source times out or is rate-limited, wait before retrying and inspect Sources. Missing data is not zero. USD estimates may cover only part of the events and use query-time, not historical, prices."
+      ]
+    ],
+    "note": "READING THE RESULTS",
+    "noteText": "Coverage is always limited to the pages and sources actually queried. There is no continuous wallet monitoring, prediction of returns or guarantee that a transfer is a trade. Use dates, source links and coverage together.",
+    "next": "Continue",
+    "page": "Page",
+    "partC": "MarketTrace Web 3.0 · Web tools",
+    "c": [
+      [
+        "13 · My dashboard",
+        "My dashboard: select the heatmap, unusual moves or headlines, then update. The median describes the loaded sample. Kraken uses midnight UTC as the starting point. The news summary counts mentions in titles. Use Assistant for questions about supported assets."
+      ],
+      [
+        "14 · Technical analysis",
+        "Technical analysis: choose a pair, venue and interval. Update and move the slider to inspect closed candles. EMA, RSI, MACD and Bollinger bands use the available history. Support and resistance are the prior 20 bars’ extremes. Binance uses USDT; Kraken uses USD."
+      ],
+      [
+        "15 · Token radar",
+        "Token radar: update to see new Ethereum pools. Select a contract to check GoPlus and Etherscan. A flag shows hourly volume at least three times the prior 23-hour average, or at least the pool liquidity. Missing data is not a pass. DeFi & macro offers separate source queries."
+      ],
+      [
+        "16 · Portfolio",
+        "Portfolio: enter units and optional entry prices, or add up to three public addresses and update native balances. The BTC comparison uses your BTC reference price at entry. Totals exclude missing quotes. The simulator is hypothetical and excludes fees. Positions are local and separate from the older backup."
+      ],
+      [
+        "17 · Whale alerts",
+        "Whale alerts: save a chain, optional address and USD threshold. Add exchange labels only if you know their source. Update to sample up to 50 events and 30 token quotes. Estimates use current prices. The first sample sets a baseline. Local history retains up to 200 events."
+      ],
+      [
+        "18 · Auto refresh",
+        "Auto refresh works only while the selected panel is visible. Choose 5, 15 or 30 minutes and grant notification permission if wanted. Off stops polling. Report exports may contain public addresses. Use Print / PDF for a readable copy."
+      ]
+    ]
+  },
+  {
+    "code": "pt",
+    "label": "Português",
+    "locale": "pt-PT",
+    "dir": "ltr",
+    "title": "Guia de utilização",
+    "subtitle": "Mercados, carteiras públicas e investigação no mesmo espaço.",
+    "partA": "Começar e explorar",
+    "partB": "Investigar e guardar o trabalho",
+    "intro": "Abre o MarketTrace no navegador. O inglês é o idioma inicial. Os nomes dos botões neste guia referem-se à interface inglesa.",
+    "a": [
+      [
+        "01 · Abrir a aplicação",
+        "Entra em markettrace.antoniofradique.net. Escolhe Dados reais para consultar fontes externas ou Demo para exemplos simulados. É necessária Internet. O menu inclui uma ligação para este tutorial."
+      ],
+      [
+        "02 · Idioma e apresentação",
+        "Escolha uma das dez línguas no seletor do topo. Use o controlo de sol/lua para alternar entre os temas claro e escuro. Em Settings, escolha a densidade e a página inicial e carregue em Save preferences. Algumas explicações técnicas e os conteúdos originais das fontes mantêm o inglês ou o idioma original."
+      ],
+      [
+        "03 · Explorar os mercados",
+        "Overview apresenta a amostra de mercado carregada. Explore assets abre o catálogo; Market Movers mostra as variações elegíveis. Pesquise, filtre, abra um ativo e use a estrela para o guardar nos favoritos. CoinGecko e Kraken têm coberturas diferentes: os dados Kraken descrevem uma bolsa. Em Meme Coins, verifique a cadeia e o contrato; um nome conhecido não comprova autenticidade."
+      ],
+      [
+        "04 · Comparar históricos",
+        "Em Compare, selecione dois a quatro ativos. Para a comparação diária com Bitcoin, escolha 30 ou 90 dias e recolha os históricos necessários; a recolha é manual e limitada. Leia a janela comum, a cobertura e as datas em falta. A diferença face ao BTC é apresentada em pontos percentuais. Os snapshots diários não são velas OHLC e as lacunas não são preenchidas."
+      ],
+      [
+        "05 · Criar um dossiê por ativo",
+        "Abra Research Desk e selecione um ativo. Use Collect market, Collect histories: asset + BTC e Collect headlines conforme necessário. Os dados já carregados são reutilizados. O indicador 4/4 significa que as quatro secções têm evidência, sem garantir completude ou verificação independente. O contexto das carteiras é independente do ativo selecionado. Abrir esta página não faz, por si só, pedidos aos fornecedores."
+      ],
+      [
+        "06 · Outras ferramentas",
+        "Favorites reúne os ativos guardados. Robinhood Chain apresenta observações de rede disponíveis e eventos PONS numa janela limitada. AI Stocks depende das fontes configuradas; declarações SEC não são cotações em tempo real. Assistant apresenta factos e cálculos; a IA opcional no navegador exige ativação explícita e download do modelo. MCP Guide apresenta informação de integração; abri-lo não cria uma ligação."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Consultar uma carteira pública",
+        "Em Wallet Research, escolha a cadeia, introduza um endereço público e carregue em Query wallet. Verifique o saldo nativo, os tokens disponíveis, a fonte e a data de recolha. Use a paginação dos tokens quando existir. A cobertura varia por cadeia e fornecedor. Nunca introduza frases de recuperação ou chaves privadas. A lista apresentada não constitui uma carteira completa, posições DeFi ou avaliação de património total."
+      ],
+      [
+        "08 · Investigar movimentos",
+        "Em Whale Tracker, escolha Chain e Movements. Para usar carteiras guardadas, selecione All saved wallets on this chain em Page source. No modo ERC-20, consulte o próximo lote: são consultadas até três carteiras por clique. Query USD quotes: up to 30 contracts é uma ação manual opcional. Use Filter movements numa contraparte ou Filter contract num token. As páginas são observações parciais; as transferências não identificam proprietários nem comprovam compras e vendas."
+      ],
+      [
+        "09 · Transações e notícias",
+        "Wallet Transactions mostra a página devolvida pela fonte; use a paginação para obter mais registos. Em News Feed, Automatic utiliza GDELT com alternativa após falha. Pesquise temas, ativos ou editores e abra as ligações originais. As datas podem indicar indexação ou submissão numa comunidade, sem confirmar a publicação. A ausência de títulos correspondentes não comprova ausência de notícias."
+      ],
+      [
+        "10 · Exportar a investigação",
+        "Use os controlos de exportação disponíveis em Reports, Research Desk e Whale Tracker. JSON mantém a evidência estruturada; CSV facilita o trabalho com tabelas. Abra HTML / PDF e use a impressão do navegador ou visualizador incorporado para guardar PDF, quando suportado. Um relatório ou seleção não é uma cópia completa. O hash SHA-256 identifica o conteúdo, sem certificar a veracidade da fonte."
+      ],
+      [
+        "11 · Guardar uma cópia completa",
+        "Em Settings, procure Complete browser backup e carregue em Export complete browser backup. Guarde o JSON antes de limpar dados locais ou reinstalar. Para restaurar, use Import complete backup, confira a pré-visualização e escolha Merge validated complete backup. Restaure preferências apenas se selecionar essa opção. Uma cópia com um novo idioma da versão 2.1 exige a versão 2.1 ou posterior. Os dados locais não são sincronizados automaticamente entre dispositivos."
+      ],
+      [
+        "12 · Atualização e falhas das fontes",
+        "Confira as datas da fonte e da recolha antes de interpretar os dados como atuais; os horários são UTC. Refresh limpa a evidência da sessão e conserva os dados locais guardados. No Research Desk, volte a recolher as secções pretendidas. Se houver timeout ou limite de pedidos, aguarde antes de tentar novamente e consulte Sources. Dados ausentes não são zero. Estimativas USD podem ser parciais e usar preços da consulta, sem avaliação histórica."
+      ]
+    ],
+    "note": "COMO LER OS RESULTADOS",
+    "noteText": "A cobertura limita-se às páginas e fontes efetivamente consultadas. Não existe monitorização contínua de carteiras, previsão de rentabilidade ou garantia de que uma transferência é uma negociação. Leia sempre datas, fontes e cobertura em conjunto.",
+    "next": "Continuação",
+    "page": "Página",
+    "partC": "MarketTrace Web 3.0 · Ferramentas web",
+    "c": [
+      [
+        "13 · O meu painel",
+        "O meu painel: seleciona o mapa de calor, movimentos invulgares ou manchetes e atualiza. A mediana refere-se à amostra. A Kraken mede a variação desde a meia-noite UTC. O resumo conta menções nos títulos. Usa o Assistente para consultar ativos."
+      ],
+      [
+        "14 · Análise técnica",
+        "Análise técnica: escolhe o par, a fonte e o intervalo. Atualiza e move o cursor para consultar velas fechadas. EMA, RSI, MACD e bandas de Bollinger usam o histórico disponível. Suporte e resistência são extremos das 20 velas anteriores. Binance usa USDT e Kraken usa USD."
+      ],
+      [
+        "15 · Radar de tokens",
+        "Radar de tokens: atualiza as novas pools Ethereum. Seleciona o contrato para consultar GoPlus e Etherscan. A bandeira assinala volume horário pelo menos triplo da média das 23 horas anteriores ou igual ou superior à liquidez. A ausência de dados não prova segurança. Consulta também DeFi e macroeconomia."
+      ],
+      [
+        "16 · Portefólio",
+        "Portefólio: indica unidades e preços de entrada opcionais ou até três endereços públicos e atualiza os saldos nativos. Para comparar com BTC, indica o preço do BTC à entrada. Os totais excluem cotações em falta. A simulação ignora comissões. As posições são locais e ficam fora da cópia anterior."
+      ],
+      [
+        "17 · Alertas de baleias",
+        "Alertas de baleias: guarda a cadeia, o endereço opcional e o mínimo em USD. Identifica corretoras só com fontes conhecidas. Atualiza até 50 eventos e 30 cotações atuais. A primeira amostra serve de referência. O histórico local guarda até 200 eventos."
+      ],
+      [
+        "18 · Atualização automática",
+        "A atualização automática funciona apenas com o painel visível. Escolhe 5, 15 ou 30 minutos e permite as notificações se quiseres. Desligado interrompe as consultas. Os relatórios podem conter endereços públicos. Usa Imprimir / PDF para obter uma cópia legível."
+      ]
+    ]
+  },
+  {
+    "code": "es",
+    "label": "Español",
+    "locale": "es-ES",
+    "dir": "ltr",
+    "title": "Guía de uso",
+    "subtitle": "Mercados, carteras públicas e investigación en un mismo espacio.",
+    "partA": "Empezar y explorar",
+    "partB": "Investigar y guardar el trabajo",
+    "intro": "Abre MarketTrace en el navegador. El idioma inicial es el inglés. Los botones se citan en inglés.",
+    "a": [
+      [
+        "01 · Abrir la aplicación",
+        "Visita markettrace.antoniofradique.net. Elige datos reales para consultar fuentes externas o Demo para ejemplos simulados. Necesitas Internet. El menú enlaza a este tutorial."
+      ],
+      [
+        "02 · Idioma y apariencia",
+        "Elija uno de los diez idiomas en el selector superior. Use el botón de sol/luna para alternar entre los temas claro y oscuro. En Settings, elija densidad y página de inicio y pulse Save preferences. Algunas explicaciones técnicas y los contenidos originales de las fuentes permanecen en inglés o en su idioma original."
+      ],
+      [
+        "03 · Explorar mercados",
+        "Overview presenta la muestra de mercado cargada. Explore assets abre el catálogo y Market Movers muestra las variaciones elegibles. Busque, filtre, abra un activo y use la estrella para guardarlo. CoinGecko y Kraken tienen coberturas distintas: Kraken representa una sola bolsa. En Meme Coins, compruebe cadena y contrato; un nombre conocido no acredita autenticidad."
+      ],
+      [
+        "04 · Comparar históricos",
+        "En Compare, seleccione entre dos y cuatro activos. Para compararlos diariamente con Bitcoin, elija 30 o 90 días y recoja los históricos necesarios; la recogida es manual y limitada. Revise ventana común, cobertura y fechas ausentes. La diferencia frente a BTC se expresa en puntos porcentuales. Las observaciones diarias no son velas OHLC y las lagunas no se rellenan."
+      ],
+      [
+        "05 · Crear un dossier por activo",
+        "Abra Research Desk y seleccione un activo. Use Collect market, Collect histories: asset + BTC y Collect headlines según necesite. Se reutilizan las observaciones cargadas. El indicador 4/4 significa que las cuatro secciones tienen evidencia, sin garantizar integridad o verificación independiente. El contexto de carteras es independiente del activo. Abrir esta página no envía por sí solo solicitudes a proveedores."
+      ],
+      [
+        "06 · Otras herramientas",
+        "Favorites reúne los activos guardados. Robinhood Chain ofrece observaciones de red y eventos PONS en ventanas limitadas. AI Stocks depende de las fuentes; las declaraciones SEC no son cotizaciones en directo. Assistant presenta hechos y cálculos; la IA opcional del navegador requiere activación y descarga del modelo. MCP Guide informa sobre integraciones; abrirlo no crea una conexión."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Consultar una cartera pública",
+        "En Wallet Research, elija cadena, introduzca una dirección pública y pulse Query wallet. Revise saldo nativo, tokens disponibles, fuente y recogida. Use la paginación de tokens cuando exista. La cobertura varía por cadena y proveedor. Nunca introduzca frases de recuperación o claves privadas. La lista no representa la cartera completa, posiciones DeFi ni patrimonio total."
+      ],
+      [
+        "08 · Investigar movimientos",
+        "En Whale Tracker, elija Chain y Movements. Para carteras guardadas, seleccione All saved wallets on this chain en Page source. En ERC-20, consulte el siguiente lote: hasta tres carteras por clic. Query USD quotes: up to 30 contracts es una acción manual opcional. Use Filter movements en una contraparte o Filter contract en un token. Las páginas son parciales; las transferencias no identifican propietarios ni prueban compras o ventas."
+      ],
+      [
+        "09 · Transacciones y noticias",
+        "Wallet Transactions muestra la página devuelta; use paginación para más registros. En News Feed, Automatic utiliza GDELT y una alternativa tras un fallo. Busque temas, activos o editores y abra los enlaces originales. Las fechas pueden indicar indexación o envío a una comunidad, sin verificar publicación. La ausencia de titulares coincidentes no demuestra ausencia de noticias."
+      ],
+      [
+        "10 · Exportar la investigación",
+        "Use las exportaciones de Reports, Research Desk y Whale Tracker. JSON conserva evidencia estructurada y CSV facilita tablas. Abra HTML / PDF y utilice la impresión del navegador o visor para guardar PDF cuando sea posible. Un informe o selección no equivale a una copia completa. SHA-256 identifica contenido, sin certificar la veracidad de la fuente."
+      ],
+      [
+        "11 · Guardar una copia completa",
+        "En Settings, busque Complete browser backup y pulse Export complete browser backup. Guarde el JSON antes de borrar datos o reinstalar. Para restaurar, use Import complete backup, revise la vista previa y elija Merge validated complete backup. Restaure preferencias solo si marca esa opción. Una copia con un nuevo idioma 2.1 requiere la versión 2.1 o posterior. Los datos locales no se sincronizan automáticamente entre dispositivos."
+      ],
+      [
+        "12 · Actualización y errores",
+        "Revise fechas de fuente y recogida; los horarios son UTC. Refresh borra la evidencia de la sesión y conserva los datos locales guardados. En Research Desk, vuelva a recoger las secciones necesarias. Ante timeout o límite de solicitudes, espere antes de reintentar y consulte Sources. Los datos ausentes no son cero. Los importes USD pueden ser parciales y usar precios de consulta, sin valoración histórica."
+      ]
+    ],
+    "note": "INTERPRETAR LOS RESULTADOS",
+    "noteText": "La cobertura se limita a páginas y fuentes consultadas. No hay vigilancia continua de carteras, predicción de rentabilidad ni garantía de que una transferencia sea una negociación. Lea fechas, fuentes y cobertura conjuntamente.",
+    "next": "Continuación",
+    "page": "Página",
+    "partC": "MarketTrace Web 3.0 · Herramientas web",
+    "c": [
+      [
+        "13 · Mi panel",
+        "Mi panel: selecciona mapa de calor, movimientos inusuales o titulares y actualiza. La mediana corresponde a la muestra. Kraken mide desde medianoche UTC. El resumen cuenta menciones en titulares. Consulta al asistente sobre activos."
+      ],
+      [
+        "14 · Análisis técnico",
+        "Análisis técnico: elige par, mercado e intervalo. Actualiza y mueve el cursor para ver velas cerradas. EMA, RSI, MACD y bandas de Bollinger usan el historial. Soporte y resistencia son los extremos de las 20 velas anteriores. Binance usa USDT y Kraken USD."
+      ],
+      [
+        "15 · Radar de tokens",
+        "Radar de tokens: actualiza los pools de Ethereum. Elige un contrato para consultar GoPlus y Etherscan. La bandera indica volumen horario igual o superior al triple de la media de las 23 horas anteriores o a la liquidez. Los datos ausentes no garantizan seguridad. Consulta DeFi y macroeconomía por fuente."
+      ],
+      [
+        "16 · Cartera",
+        "Cartera: añade unidades, precios de entrada opcionales o hasta tres direcciones públicas y actualiza saldos nativos. Para comparar introduce el precio inicial de BTC. El total omite cotizaciones ausentes. El simulador excluye comisiones. Las posiciones son locales y no se incluyen en la copia anterior."
+      ],
+      [
+        "17 · Alertas de ballenas",
+        "Alertas de ballenas: guarda red, dirección opcional y mínimo en USD. Etiqueta exchanges conocidos. Actualiza hasta 50 eventos y 30 precios actuales. La primera muestra sirve de referencia. Se conservan hasta 200 eventos locales."
+      ],
+      [
+        "18 · Actualización automática",
+        "La actualización automática funciona con el panel visible. Elige 5, 15 o 30 minutos y permite notificaciones si lo deseas. Desactívala para parar. Los informes pueden incluir direcciones públicas. Imprime en PDF."
+      ]
+    ]
+  },
+  {
+    "code": "fr",
+    "label": "Français",
+    "locale": "fr-FR",
+    "dir": "ltr",
+    "title": "Guide d’utilisation",
+    "subtitle": "Marchés, portefeuilles publics et recherche dans un même espace.",
+    "partA": "Commencer et explorer",
+    "partB": "Analyser et conserver son travail",
+    "intro": "Ouvrez MarketTrace dans votre navigateur. L’anglais est la langue par défaut et celle des commandes citées.",
+    "a": [
+      [
+        "01 · Ouvrir l’application",
+        "Consultez markettrace.antoniofradique.net. Choisissez les données réelles ou Demo pour des exemples fictifs. Une connexion Internet est nécessaire. Le menu donne accès à ce guide."
+      ],
+      [
+        "02 · Langue et apparence",
+        "Choisissez l’une des dix langues dans le sélecteur supérieur. Utilisez le bouton soleil/lune pour le thème clair ou sombre. Dans Settings, choisissez densité et page d’accueil, puis Save preferences. Certaines explications techniques et les contenus des sources restent en anglais ou dans leur langue d’origine."
+      ],
+      [
+        "03 · Explorer les marchés",
+        "Overview présente l’échantillon chargé. Explore assets ouvre le catalogue et Market Movers affiche les variations admissibles. Recherchez, filtrez, ouvrez un actif et utilisez l’étoile pour l’enregistrer. CoinGecko et Kraken ont des couvertures différentes : Kraken décrit une seule plateforme. Dans Meme Coins, vérifiez chaîne et contrat ; un nom connu ne prouve pas l’authenticité."
+      ],
+      [
+        "04 · Comparer les historiques",
+        "Dans Compare, sélectionnez deux à quatre actifs. Pour une comparaison quotidienne avec Bitcoin, choisissez 30 ou 90 jours et collectez les historiques ; la collecte est manuelle et limitée. Vérifiez période commune, couverture et dates manquantes. L’écart avec BTC est en points de pourcentage. Les instantanés quotidiens ne sont pas des bougies OHLC et les lacunes ne sont pas comblées."
+      ],
+      [
+        "05 · Constituer un dossier",
+        "Ouvrez Research Desk et sélectionnez un actif. Utilisez Collect market, Collect histories: asset + BTC et Collect headlines selon vos besoins. Les observations chargées sont réutilisées. Le voyant 4/4 signifie que les quatre sections contiennent des données, sans garantir leur exhaustivité ou une vérification indépendante. Le contexte des portefeuilles est indépendant de l’actif. Ouvrir cette page ne sollicite pas les fournisseurs."
+      ],
+      [
+        "06 · Autres outils",
+        "Favorites conserve vos actifs. Robinhood Chain propose les observations réseau et événements PONS disponibles dans une fenêtre limitée. AI Stocks dépend des sources ; les dépôts SEC ne sont pas des cours en direct. Assistant présente faits et calculs ; l’IA locale facultative exige activation et téléchargement du modèle. MCP Guide informe sur les intégrations ; son ouverture ne crée aucune connexion."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Consulter un portefeuille public",
+        "Dans Wallet Research, choisissez la chaîne, saisissez une adresse publique et cliquez sur Query wallet. Examinez solde natif, tokens, source et collecte. Utilisez la pagination disponible. La couverture varie selon la chaîne et la source. Ne saisissez jamais de phrase de récupération ni de clé privée. La liste ne représente pas un portefeuille complet, les positions DeFi ou le patrimoine total."
+      ],
+      [
+        "08 · Analyser les mouvements",
+        "Dans Whale Tracker, choisissez Chain et Movements. Pour les portefeuilles enregistrés, choisissez All saved wallets on this chain dans Page source. En mode ERC-20, interrogez le lot suivant : trois portefeuilles au maximum par clic. Query USD quotes: up to 30 contracts est facultatif et manuel. Utilisez Filter movements pour une contrepartie ou Filter contract pour un token. Les pages sont partielles ; les transferts ne prouvent ni identité ni achat ou vente."
+      ],
+      [
+        "09 · Transactions et actualités",
+        "Wallet Transactions montre la page reçue ; paginez pour d’autres enregistrements. Dans News Feed, Automatic utilise GDELT avec un repli après échec. Recherchez sujets, actifs ou éditeurs et ouvrez les liens originaux. Les dates peuvent correspondre à l’indexation ou à une soumission communautaire, sans publication vérifiée. Aucun titre correspondant ne prouve pas l’absence d’actualités."
+      ],
+      [
+        "10 · Exporter la recherche",
+        "Utilisez les exports de Reports, Research Desk et Whale Tracker. JSON conserve les éléments structurés ; CSV facilite les tableaux. Ouvrez HTML / PDF puis imprimez depuis le navigateur ou le lecteur intégré pour enregistrer un PDF si cette fonction existe. Un rapport n’est pas une sauvegarde complète. SHA-256 identifie le contenu, sans authentifier les faits de la source."
+      ],
+      [
+        "11 · Créer une sauvegarde complète",
+        "Dans Settings, repérez Complete browser backup puis Export complete browser backup. Conservez le JSON avant d’effacer les données ou de réinstaller. Pour restaurer, utilisez Import complete backup, examinez l’aperçu puis Merge validated complete backup. Restaurez les préférences seulement si vous cochez cette option. Les nouvelles langues 2.1 exigent la version 2.1 ou ultérieure. Les données locales ne sont pas synchronisées automatiquement entre appareils."
+      ],
+      [
+        "12 · Actualisation et erreurs",
+        "Vérifiez les dates de source et de collecte ; les heures sont en UTC. Refresh efface les données de session tout en conservant les données locales enregistrées. Dans Research Desk, relancez les collectes voulues. En cas de délai dépassé ou de quota, attendez avant de réessayer et consultez Sources. Une donnée manquante n’est pas zéro. Les estimations USD peuvent être partielles et utilisent les prix de consultation, sans valorisation historique."
+      ]
+    ],
+    "note": "LIRE LES RÉSULTATS",
+    "noteText": "La couverture se limite aux pages et sources interrogées. Il n’y a ni surveillance continue des portefeuilles, ni prédiction de rendement, ni certitude qu’un transfert soit une opération de marché. Lisez ensemble dates, sources et couverture.",
+    "next": "Suite",
+    "page": "Page",
+    "partC": "MarketTrace Web 3.0 · Outils web",
+    "c": [
+      [
+        "13 · Mon tableau de bord",
+        "Mon tableau de bord : sélectionnez la carte thermique, les mouvements inhabituels ou les titres et actualisez. La médiane concerne l’échantillon. Kraken part de minuit UTC. La synthèse compte les mentions dans les titres. Interrogez l’assistant sur un actif."
+      ],
+      [
+        "14 · Analyse technique",
+        "Analyse technique : choisissez la paire, la place et la période. Actualisez et déplacez le curseur pour examiner les bougies clôturées. EMA, RSI, MACD et bandes de Bollinger utilisent cet historique. Support et résistance indiquent les extrêmes des 20 bougies précédentes. Binance utilise USDT, Kraken USD."
+      ],
+      [
+        "15 · Radar de jetons",
+        "Radar de jetons : actualisez les pools Ethereum et choisissez un contrat pour consulter GoPlus et Etherscan. Le drapeau indique un volume horaire au moins triple de la moyenne des 23 heures précédentes ou au moins égal à la liquidité. Une donnée absente ne garantit rien. Consultez aussi DeFi et macroéconomie."
+      ],
+      [
+        "16 · Portefeuille",
+        "Portefeuille : saisissez unités et cours d’entrée facultatifs ou ajoutez trois adresses publiques au maximum. Actualisez les soldes natifs. Pour comparer, indiquez le cours initial du BTC. Les prix absents sont exclus. La simulation ignore les frais. Les positions locales sont hors de l’ancienne sauvegarde."
+      ],
+      [
+        "17 · Alertes baleines",
+        "Alertes baleines : enregistrez réseau, adresse facultative et seuil en USD. Identifiez les plateformes connues. Actualisez jusqu’à 50 événements et 30 cours actuels. Le premier relevé sert de référence. L’historique local conserve 200 événements au maximum."
+      ],
+      [
+        "18 · Actualisation automatique",
+        "L’actualisation exige un panneau visible. Choisissez 5, 15 ou 30 minutes et autorisez les notifications si souhaité. Désactivez pour arrêter. Les rapports peuvent contenir des adresses publiques. Utilisez Imprimer / PDF."
+      ]
+    ]
+  }
+]

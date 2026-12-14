@@ -1,0 +1,12 @@
+// Run after deploying the PHP endpoint. Credentials remain in environment variables.
+const endpoint=process.env.MARKETTRACE_MCP_URL??'https://markettrace.antoniofradique.net/api/mcp.php';
+const target=new URL(endpoint);if(target.protocol!=='https:'||target.username||target.password)throw Error('HTTPS endpoint without embedded credentials required');
+const token=process.env.MARKETTRACE_MCP_TOKEN;if(!token||token.length<32)throw Error('Set MARKETTRACE_MCP_TOKEN privately in your local environment');
+const headers={'Content-Type':'application/json',Accept:'application/json','Authorization':'Bearer '+token};
+if(process.env.MARKETTRACE_BASIC_USER&&process.env.MARKETTRACE_BASIC_PASSWORD){headers.Authorization='Basic '+Buffer.from(process.env.MARKETTRACE_BASIC_USER+':'+process.env.MARKETTRACE_BASIC_PASSWORD).toString('base64');headers['X-MarketTrace-MCP-Token']=token;}
+async function request(id,method,params){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);try{const response=await fetch(target,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id,method,params}),redirect:'error',signal:controller.signal});const data=await response.json();if(!response.ok||data.error||data.id!==id)throw Error('MCP request failed: '+method+' / HTTP '+response.status);return data.result;}finally{clearTimeout(timer);}}
+const initialized=await request(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'MarketTrace private verifier',version:'1.6.3'}});if(!['2025-03-26','2025-06-18'].includes(initialized.protocolVersion))throw Error('Unsupported protocol version');headers['MCP-Protocol-Version']=initialized.protocolVersion;console.log('initialize: OK');
+const notification=await fetch(target,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'}),redirect:'error',signal:AbortSignal.timeout(45000)});if(notification.status!==204)throw Error('initialized notification failed');
+const tools=await request(2,'tools/list',{});if(!tools.tools?.some(x=>x.name==='market_summary')||!tools.tools?.some(x=>x.name==='wallet_overview'))throw Error('Expected read-only tools missing');console.log('tools/list: OK');
+const result=await request(3,'tools/call',{name:'market_summary',arguments:{}});if(result.isError===true||!result.content?.some(x=>x.type==='text'))throw Error('market_summary failed');console.log('market_summary: OK');
+console.log('No wallet query, signing or account changes performed.');

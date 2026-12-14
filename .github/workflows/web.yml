@@ -1,0 +1,55 @@
+name: Test and publish MarketTrace Web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run verify
+      - run: php test/php-test.php
+      - run: php test/lab.php
+      - run: |
+          test -s docs/MarketTrace-Tutorial.pdf
+          cd dist
+          zip -qr ../MarketTrace-Web.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: |
+            MarketTrace-Web.zip
+            docs/MarketTrace-Tutorial.pdf
+            package.json
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+      - name: Publish stable download names
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' package.json)
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" docs/MarketTrace-Tutorial.pdf MarketTrace-Web.zip --clobber
+          else
+            gh release create "$tag" docs/MarketTrace-Tutorial.pdf MarketTrace-Web.zip --target "$GITHUB_SHA" --latest --title "MarketTrace Web $version" --notes "Web application for PHP hosting and the tutorial in ten languages. Preserve api/config.local.php when updating."
+          fi

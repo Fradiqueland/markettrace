@@ -1,0 +1,190 @@
+[
+  {
+    "code": "ru",
+    "label": "Русский",
+    "locale": "ru-RU",
+    "dir": "ltr",
+    "title": "Руководство пользователя",
+    "subtitle": "Рынки, публичные кошельки и исследования в одном пространстве.",
+    "partA": "Начало работы и обзор",
+    "partB": "Исследование и сохранение",
+    "intro": "Откройте MarketTrace в браузере. Английский выбран по умолчанию. Названия команд в руководстве приведены на английском.",
+    "a": [
+      [
+        "01 · Открытие приложения",
+        "Откройте markettrace.antoniofradique.net. Выберите Real data для внешних источников или Demo для примеров. Нужен интернет. Ссылка на руководство доступна в меню."
+      ],
+      [
+        "02 · Язык и оформление",
+        "Выберите один из десяти языков в верхнем списке. Кнопка солнца или луны переключает светлую и тёмную темы. В Settings задайте плотность и начальную страницу, затем нажмите Save preferences. Некоторые технические пояснения и материалы источников остаются на английском или исходном языке."
+      ],
+      [
+        "03 · Изучение рынка",
+        "Overview показывает загруженную выборку рынка. Explore assets открывает каталог, Market Movers — допустимые изменения цен. Ищите, фильтруйте, открывайте активы и сохраняйте их звёздочкой. Охват CoinGecko и Kraken различается: Kraken представляет одну биржу. В Meme Coins проверяйте сеть и контракт; знакомое название не доказывает подлинность."
+      ],
+      [
+        "04 · Сравнение истории",
+        "В Compare выберите от двух до четырёх активов. Для дневного сравнения с Bitcoin задайте 30 или 90 дней и запросите историю; сбор ручной и ограниченный. Проверяйте общий период, охват и пропущенные даты. Разница с BTC выражена в процентных пунктах. Дневные снимки не являются свечами OHLC, пропуски не заполняются."
+      ],
+      [
+        "05 · Досье актива",
+        "Откройте Research Desk и выберите актив. При необходимости нажмите Collect market, Collect histories: asset + BTC и Collect headlines. Загруженные наблюдения используются повторно. Индикатор 4/4 означает наличие данных в четырёх разделах, а не полноту или независимую проверку. Контекст сохранённых кошельков не привязан к выбранному активу. Само открытие страницы не запрашивает поставщиков."
+      ],
+      [
+        "06 · Другие инструменты",
+        "Favorites содержит избранные активы. Robinhood Chain предоставляет доступные наблюдения сети и события PONS за ограниченный диапазон блоков. AI Stocks зависит от источников; отчётность SEC не является текущими котировками. Assistant показывает факты и расчёты; необязательный ИИ браузера требует явного включения и загрузки модели. MCP Guide описывает интеграцию; открытие страницы не создаёт подключение."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Публичный кошелёк",
+        "В Wallet Research выберите сеть, введите публичный адрес и нажмите Query wallet. Проверьте нативный баланс, доступные токены, источник и время сбора. При наличии переходите к следующим страницам токенов. Охват зависит от сети и источника. Никогда не вводите фразу восстановления или приватный ключ. Список не представляет полный портфель, позиции DeFi или общую стоимость имущества."
+      ],
+      [
+        "08 · Исследование движений",
+        "В Whale Tracker выберите Chain и Movements. Для сохранённых кошельков задайте All saved wallets on this chain в Page source. В ERC-20 запросите следующую группу: до трёх кошельков за нажатие. Query USD quotes: up to 30 contracts — необязательный ручной запрос. Используйте Filter movements у контрагента или Filter contract у токена. Страницы частичны; переводы не устанавливают владельцев и не доказывают покупки или продажи."
+      ],
+      [
+        "09 · Транзакции и новости",
+        "Wallet Transactions показывает полученную страницу; пагинация даёт дополнительные записи. В News Feed режим Automatic использует GDELT и резервный источник после сбоя. Ищите темы, активы или издателей и открывайте оригиналы. Время может означать индексацию или отправку в сообщество, а не проверенную публикацию. Отсутствие подходящих заголовков не доказывает отсутствие новостей."
+      ],
+      [
+        "10 · Экспорт исследования",
+        "Используйте экспорт в Reports, Research Desk и Whale Tracker. JSON сохраняет структурированные данные; CSV удобен для таблиц. Откройте HTML / PDF и сохраните PDF через печать браузера или встроенного просмотрщика, если поддерживается. Отчёт или выборка не являются полной резервной копией. SHA-256 определяет идентичность содержимого, но не достоверность источника."
+      ],
+      [
+        "11 · Полная резервная копия",
+        "В Settings найдите Complete browser backup и нажмите Export complete browser backup. Сохраните JSON до очистки данных или переустановки. Для восстановления выберите Import complete backup, проверьте предварительный просмотр, затем Merge validated complete backup. Восстанавливайте настройки только при выборе этого параметра. Копия с новым языком 2.1 требует версии 2.1 или новее. Локальные данные не синхронизируются между устройствами автоматически."
+      ],
+      [
+        "12 · Обновление и ошибки",
+        "Проверяйте время источника и сбора; используется UTC. Refresh очищает данные сеанса, сохраняя записанные локальные данные. В Research Desk повторно соберите нужные разделы. При тайм-ауте или ограничении запросов подождите перед повтором и проверьте Sources. Отсутствующие данные не равны нулю. Оценки USD могут быть частичными и использовать цену на момент запроса, а не историческую."
+      ]
+    ],
+    "note": "КАК ЧИТАТЬ РЕЗУЛЬТАТЫ",
+    "noteText": "Охват ограничен реально запрошенными страницами и источниками. Нет непрерывного мониторинга кошельков, прогноза доходности или гарантии, что перевод является сделкой. Учитывайте даты, ссылки на источники и охват вместе.",
+    "next": "Продолжение",
+    "page": "Страница",
+    "partC": "MarketTrace Web 3.0 · Веб-инструменты",
+    "c": [
+      [
+        "13 · Моя панель",
+        "На панели выберите тепловую карту, необычные движения или заголовки и обновите данные. Медиана относится к выборке. Kraken считает от полуночи UTC. Сводка считает упоминания в заголовках. Задайте вопрос помощнику."
+      ],
+      [
+        "14 · Технический анализ",
+        "Выберите пару, площадку и интервал. Обновите график и двигайте ползунок по закрытым свечам. EMA, RSI, MACD и полосы Боллинджера рассчитаны по доступным данным. Поддержка и сопротивление — экстремумы предыдущих 20 свечей. Binance использует USDT, Kraken — USD."
+      ],
+      [
+        "15 · Радар токенов",
+        "Обновите список новых пулов Ethereum. Выберите контракт для проверки в GoPlus и Etherscan. Флаг означает, что часовой объём достиг тройного среднего за предыдущие 23 часа или объёма ликвидности. Отсутствие данных не означает безопасность. В DeFi выберите источник."
+      ],
+      [
+        "16 · Портфель",
+        "Добавьте количество и цену входа или до трёх публичных адресов. Обновите нативные балансы. Для сравнения укажите цену BTC на момент входа. Пропущенные котировки и комиссии симулятора не учитываются. Локальные позиции не входят в старую резервную копию."
+      ],
+      [
+        "17 · Оповещения о китах",
+        "Сохраните сеть, необязательный адрес и порог в USD. Помечайте только известные биржи. Запрос охватывает до 50 событий и 30 текущих котировок. Первый снимок — база сравнения. Локально хранится до 200 событий."
+      ],
+      [
+        "18 · Автообновление",
+        "Обновление работает только на видимой панели. Выберите 5, 15 или 30 минут и при желании разрешите уведомления. Для остановки выберите «Выкл.». В отчётах могут быть публичные адреса. Используйте печать в PDF."
+      ]
+    ]
+  },
+  {
+    "code": "id",
+    "label": "Bahasa Indonesia",
+    "locale": "id-ID",
+    "dir": "ltr",
+    "title": "Panduan pengguna",
+    "subtitle": "Pasar, dompet publik, dan riset dalam satu ruang kerja.",
+    "partA": "Mulai dan jelajahi",
+    "partB": "Selidiki dan simpan pekerjaan",
+    "intro": "Buka MarketTrace di peramban. Bahasa awal dan nama tombol dalam panduan ini menggunakan bahasa Inggris.",
+    "a": [
+      [
+        "01 · Buka aplikasi",
+        "Kunjungi markettrace.antoniofradique.net. Pilih Real data untuk sumber eksternal atau Demo untuk contoh simulasi. Internet diperlukan. Tautan panduan tersedia di menu."
+      ],
+      [
+        "02 · Bahasa dan tampilan",
+        "Pilih satu dari sepuluh bahasa melalui pemilih di bagian atas. Gunakan tombol matahari atau bulan untuk tema terang atau gelap. Di Settings, pilih kepadatan dan halaman awal, lalu Save preferences. Sebagian penjelasan teknis dan konten sumber tetap dalam bahasa Inggris atau bahasa aslinya."
+      ],
+      [
+        "03 · Jelajahi pasar",
+        "Overview menampilkan sampel pasar yang dimuat. Explore assets membuka katalog dan Market Movers menampilkan perubahan yang memenuhi syarat. Cari, filter, buka aset, dan simpan dengan bintang. Cakupan CoinGecko dan Kraken berbeda; data Kraken menggambarkan satu bursa. Di Meme Coins, periksa chain dan kontrak; nama yang dikenal tidak membuktikan keaslian."
+      ],
+      [
+        "04 · Bandingkan riwayat",
+        "Di Compare, pilih dua hingga empat aset. Untuk perbandingan harian dengan Bitcoin, pilih 30 atau 90 hari dan ambil riwayat yang dibutuhkan; pengambilan manual dan terbatas. Baca periode bersama, cakupan, dan tanggal yang hilang. Selisih terhadap BTC dinyatakan dalam poin persentase. Snapshot harian bukan candle OHLC dan celah tidak diisi."
+      ],
+      [
+        "05 · Susun berkas riset aset",
+        "Buka Research Desk dan pilih aset. Gunakan Collect market, Collect histories: asset + BTC, dan Collect headlines sesuai kebutuhan. Observasi yang dimuat digunakan kembali. Indikator 4/4 berarti empat bagian memiliki bukti, bukan jaminan kelengkapan atau verifikasi independen. Konteks dompet tersimpan terpisah dari aset terpilih. Membuka halaman ini saja tidak meminta data ke penyedia."
+      ],
+      [
+        "06 · Alat lainnya",
+        "Favorites menyimpan aset pilihan. Robinhood Chain menyediakan observasi jaringan dan peristiwa PONS dalam rentang blok terbatas. AI Stocks bergantung pada sumber; laporan SEC bukan harga langsung. Assistant menyajikan fakta dan perhitungan yang tersedia; AI peramban opsional memerlukan aktivasi jelas dan unduhan model. MCP Guide menjelaskan integrasi; membuka halaman tidak membuat koneksi."
+      ]
+    ],
+    "b": [
+      [
+        "07 · Periksa dompet publik",
+        "Di Wallet Research, pilih chain, masukkan alamat publik, lalu Query wallet. Periksa saldo native, token tersedia, sumber, dan waktu pengambilan. Gunakan halaman token berikutnya bila tersedia. Cakupan berbeda menurut chain dan sumber. Jangan pernah memasukkan frasa pemulihan atau kunci privat. Daftar bukan portofolio lengkap, posisi DeFi, atau penilaian total kekayaan."
+      ],
+      [
+        "08 · Selidiki pergerakan",
+        "Di Whale Tracker, pilih Chain dan Movements. Untuk dompet tersimpan, pilih All saved wallets on this chain pada Page source. Dalam mode ERC-20, minta kelompok berikutnya; hingga tiga dompet per klik. Query USD quotes: up to 30 contracts bersifat opsional dan manual. Gunakan Filter movements pada pihak lawan atau Filter contract pada token. Halaman merupakan observasi parsial; transfer tidak mengidentifikasi pemilik atau membuktikan pembelian dan penjualan."
+      ],
+      [
+        "09 · Transaksi dan berita",
+        "Wallet Transactions menampilkan halaman yang diterima; gunakan paginasi untuk catatan tambahan. Di News Feed, Automatic memakai GDELT dengan sumber cadangan setelah gagal. Cari topik, aset, atau penerbit dan buka tautan asli. Waktu dapat berarti pengindeksan atau pengiriman komunitas, bukan publikasi terverifikasi. Tidak ada judul cocok tidak membuktikan tidak adanya berita."
+      ],
+      [
+        "10 · Ekspor riset",
+        "Gunakan ekspor di Reports, Research Desk, dan Whale Tracker. JSON mempertahankan bukti terstruktur; CSV memudahkan tabel. Buka HTML / PDF dan gunakan cetak peramban atau penampil bawaan untuk menyimpan PDF jika didukung. Laporan atau pilihan bukan cadangan lengkap. Hash SHA-256 memeriksa identitas konten, bukan kebenaran sumber."
+      ],
+      [
+        "11 · Simpan cadangan lengkap",
+        "Di Settings, temukan Complete browser backup dan pilih Export complete browser backup. Simpan JSON sebelum menghapus data lokal atau memasang ulang. Untuk memulihkan, pilih Import complete backup, periksa pratinjau, lalu Merge validated complete backup. Pulihkan preferensi hanya jika opsi itu dipilih. Cadangan dengan bahasa baru 2.1 memerlukan versi 2.1 atau lebih baru. Data lokal tidak otomatis disinkronkan antarperangkat."
+      ],
+      [
+        "12 · Penyegaran dan kesalahan",
+        "Periksa tanggal sumber dan pengambilan; semua waktu memakai UTC. Refresh menghapus bukti sesi sambil mempertahankan data lokal tersimpan. Di Research Desk, ambil ulang bagian yang diperlukan. Jika terjadi batas permintaan atau waktu habis, tunggu sebelum mencoba kembali dan periksa Sources. Data hilang bukan nol. Perkiraan USD dapat bersifat parsial dan menggunakan harga saat kueri, bukan harga historis."
+      ]
+    ],
+    "note": "MEMBACA HASIL",
+    "noteText": "Cakupan terbatas pada halaman dan sumber yang benar-benar diminta. Tidak ada pemantauan dompet berkelanjutan, prediksi keuntungan, atau jaminan transfer merupakan perdagangan. Baca tanggal, tautan sumber, dan cakupan bersama-sama.",
+    "next": "Lanjutan",
+    "page": "Halaman",
+    "partC": "MarketTrace Web 3.0 · Alat web",
+    "c": [
+      [
+        "13 · Dasbor saya",
+        "Pilih peta panas, pergerakan tidak biasa, atau berita lalu perbarui dasbor. Median berlaku untuk sampel. Kraken menghitung sejak tengah malam UTC. Ringkasan menghitung sebutan di judul. Tanyakan aset kepada asisten."
+      ],
+      [
+        "14 · Analisis teknis",
+        "Pilih pasangan, bursa, dan interval. Perbarui dan geser penunjuk untuk melihat lilin yang sudah ditutup. EMA, RSI, MACD dan Bollinger menggunakan riwayat yang tersedia. Dukungan dan resistansi adalah titik terendah dan tertinggi 20 lilin sebelumnya. Binance memakai USDT, Kraken USD."
+      ],
+      [
+        "15 · Radar token",
+        "Perbarui pool Ethereum baru. Pilih kontrak untuk memeriksa GoPlus dan Etherscan. Bendera menunjukkan volume per jam setidaknya tiga kali rata-rata 23 jam sebelumnya atau setidaknya sebesar likuiditas. Data kosong tidak menjamin keamanan. Pilih sumber DeFi secara terpisah."
+      ],
+      [
+        "16 · Portofolio",
+        "Masukkan jumlah dan harga masuk opsional atau hingga tiga alamat publik lalu perbarui saldo asli. Untuk perbandingan, masukkan harga awal BTC. Total mengecualikan harga yang hilang. Simulasi tanpa biaya. Posisi lokal tidak masuk cadangan lama."
+      ],
+      [
+        "17 · Peringatan paus",
+        "Simpan jaringan, alamat opsional dan ambang USD. Tandai bursa yang dikenal. Perbarui hingga 50 peristiwa dan 30 harga saat ini. Sampel pertama menjadi acuan. Riwayat lokal menyimpan hingga 200 peristiwa."
+      ],
+      [
+        "18 · Pembaruan otomatis",
+        "Pembaruan hanya saat panel terlihat. Pilih 5, 15 atau 30 menit dan izinkan notifikasi jika perlu. Pilih Nonaktif untuk berhenti. Laporan dapat memuat alamat publik. Gunakan Cetak / PDF."
+      ]
+    ]
+  }
+]
